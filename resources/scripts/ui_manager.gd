@@ -88,7 +88,6 @@ func closeAllMenus():
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	toggle =! toggle
 
-
 func recived_settingsButtonPressed():
 	currentUi = "settings"
 	pauseMenu.hide()

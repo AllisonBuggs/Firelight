@@ -1,31 +1,52 @@
 [gd_scene format=3 uid="uid://dciuj30cquxe"]
 
 [ext_resource type="Script" uid="uid://lbf06wtl7pol" path="res://resources/scripts/classes/vent_map_generator.gd" id="1_rsq2t"]
-[ext_resource type="Script" uid="uid://mdd0nuo2c2k" path="res://resources/scripts/Player/vent_player.gd" id="3_3rs05"]
-[ext_resource type="AudioStream" uid="uid://uhuxi7stqhs8" path="res://resources/sfx/Gameplay/Vents/Vent_Move_Metal.wav" id="4_3rs05"]
+[ext_resource type="PackedScene" uid="uid://c3wnkqps2kwga" path="res://resources/scenes/objects/players/vent_player.tscn" id="2_hrb6m"]
 [ext_resource type="PackedScene" uid="uid://wy2f0bbvn8rm" path="res://resources/scenes/objects/Vent_Peices/vent_threeway.tscn" id="4_pkjk3"]
+[ext_resource type="PackedScene" uid="uid://b6o4egbccpgoc" path="res://resources/scenes/objects/Vent_Peices/vent_mid.tscn" id="4_rsq2t"]
+[ext_resource type="PackedScene" uid="uid://dn7mbrj1057s" path="res://resources/scenes/objects/Vent_Peices/vent_twoway.tscn" id="5_7ua6f"]
+[ext_resource type="PackedScene" uid="uid://2hkqmgjjablv" path="res://resources/scenes/objects/Vent_Peices/vent_l_peice.tscn" id="6_eoh5e"]
+[ext_resource type="Script" uid="uid://c0vmnt3psdipw" path="res://resources/scripts/objects/exit_area.gd" id="7_7ua6f"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1c162"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hrb6m"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
 
-[node name="VentTest" type="Node3D" unique_id=371385195 node_paths=PackedStringArray("target")]
+[sub_resource type="Sky" id="Sky_3rs05"]
+sky_material = SubResource("ProceduralSkyMaterial_hrb6m")
+
+[sub_resource type="Environment" id="Environment_pkjk3"]
+background_mode = 2
+sky = SubResource("Sky_3rs05")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jcdv"]
+
+[node name="VentTest" type="Node3D" unique_id=371385195]
 script = ExtResource("1_rsq2t")
-target = NodePath("VentPlayer")
 
-[node name="VentPlayer" type="Node3D" parent="." unique_id=1523070127]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
-script = ExtResource("3_3rs05")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1639082673]
+environment = SubResource("Environment_pkjk3")
 
-[node name="head" type="Node3D" parent="VentPlayer" unique_id=1044156163]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1972599477]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
-[node name="camera" type="Camera3D" parent="VentPlayer/head" unique_id=1872224660]
-
-[node name="Area3D" type="Area3D" parent="VentPlayer" unique_id=1567325013]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VentPlayer/Area3D" unique_id=116829532]
-shape = SubResource("BoxShape3D_1c162")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VentPlayer" unique_id=2014467774]
-stream = ExtResource("4_3rs05")
-bus = &"SFX"
+[node name="VentPlayer" parent="." unique_id=714178454 instance=ExtResource("2_hrb6m")]
 
 [node name="vent_threeway" parent="." unique_id=1349132004 instance=ExtResource("4_pkjk3")]
+
+[node name="vent_mid" parent="." unique_id=35004018 instance=ExtResource("4_rsq2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="vent_twoway" parent="." unique_id=996587186 instance=ExtResource("5_7ua6f")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 0, -6.069873)
+
+[node name="vent_l_peice" parent="." unique_id=1277148439 instance=ExtResource("6_eoh5e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, -1, 6.4645348)
+
+[node name="exit_area" type="Area3D" parent="." unique_id=1897553598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8129182, 0.102018684, 0)
+script = ExtResource("7_7ua6f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="exit_area" unique_id=186428593]
+shape = SubResource("BoxShape3D_2jcdv")

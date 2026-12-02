@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c3wnkqps2kwga"]
+
+[ext_resource type="Script" uid="uid://mdd0nuo2c2k" path="res://resources/scripts/Player/vent_player.gd" id="1_j5ibq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5ibq"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jcdv"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_vpfll"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j5ibq"]
+resource_name = "walk"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.43333334, 0.59, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.024713576, 0), Vector3(0, 0, 0), Vector3(0, 0.024713576, 0), Vector3(0, 0.07753469, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.46666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_step_sound"
+}, {
+"args": [],
+"method": &"play_step_sound"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_61vc0"]
+_data = {
+&"RESET": SubResource("Animation_vpfll"),
+&"walk": SubResource("Animation_j5ibq")
+}
+
+[node name="VentPlayer" type="CharacterBody3D" unique_id=714178454]
+script = ExtResource("1_j5ibq")
+
+[node name="head" type="Node3D" parent="." unique_id=1001121349]
+
+[node name="camera" type="Camera3D" parent="head" unique_id=779583405]
+
+[node name="ShapeCast3D" type="ShapeCast3D" parent="head" unique_id=407251191]
+enabled = false
+shape = SubResource("BoxShape3D_j5ibq")
+target_position = Vector3(0, 0, 0)
+collide_with_areas = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=238845398]
+bus = &"SFX"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1761491436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017333984, 0)
+shape = SubResource("BoxShape3D_2jcdv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=964917905]
+libraries/ = SubResource("AnimationLibrary_61vc0")

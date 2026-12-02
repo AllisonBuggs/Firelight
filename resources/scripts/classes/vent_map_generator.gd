@@ -7,14 +7,15 @@ const VENT_MID = preload("uid://b6o4egbccpgoc")
 const VENT_THREEWAY = preload("uid://wy2f0bbvn8rm")
 const VENT_TWOWAY = preload("uid://dn7mbrj1057s")
 
-var markers : Array = []
+func _ready() -> void:
+	GlobalSignalBus.emit_signal("changeMouseToSelect")
 
 func collect_markers():
-	markers = []
-	for node in get_children():
+	var unsorted_markers = []
+	for node in find_children("*", "", true, false):
 		if node is Marker3D:
-			markers.insert(0,node)
-	print(markers)
+			unsorted_markers.insert(0,node)
+	return unsorted_markers
 
 func generate_map():
 	var vent1 = VENT_MID.instantiate()

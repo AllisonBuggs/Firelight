@@ -1,111 +1,170 @@
-extends Node3D
+extends CharacterBody3D
 
 @onready var head: Node3D = $head
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var camera: Camera3D = $head/camera
+@onready var shape_cast: ShapeCast3D = $head/ShapeCast3D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@export var unsorted_markers : Array = []
+const METAL = preload("uid://uhuxi7stqhs8")
+const STONE = preload("uid://dfnju0x7nbsxg")
 
-var tween : Tween
+const MOVE_SPEED: float = 8.0
+const MOVE_ACCELERATION: float = 7.0
+const MOVE_DECELERATION: float = 10.0
 
-var markers : Array[Marker3D] = []
+const MOUSE_SENSITIVITY_X: float = 0.3
+const MOUSE_SENSITIVITY_Y: float = 0.3
+const MOUSE_MAX_UP: float = 90.0
+const MOUSE_MAX_DOWN: float = -80.0
 
-var current_index : int = 0
-var occupyingMarker : Marker3D
-var focusedMarker : Marker3D
-var ang : float
+var mouse_sensitivity: float = 0.002
+var camera_pitch: float = 0.0
 
-func collectMarkers():
-	markers.clear()
+var tween: Tween
 
-	unsorted_markers = $"../vent_threeway".find_child("movement_points").get_children()
-	var screen_size = camera.get_viewport().get_visible_rect().size
-	var screen_center = screen_size / 2.0
+var can_move: bool = true
+var freelook: bool = false
+var mouse_captured: bool = true
 
-	for marker in unsorted_markers:
-		if camera.is_position_behind(marker.global_position):
-			continue
+func _ready() -> void:
+	if mouse_captured:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-		var screen_pos = camera.unproject_position(marker.global_position)
+func turnHead(dir : String) -> void:
+	if handleTween():
+		can_move = false
+		var ang: float
+		if dir == "left":
+			ang = rotation.y + deg_to_rad(90)
+		else:
+			ang = rotation.y - deg_to_rad(90)
+		tween.tween_property(self, "rotation:y", ang, 0.5)
+		await tween.finished
+		can_move = true
 
-		if !camera.get_viewport().get_visible_rect().has_point(screen_pos):
-			continue
+func step(step_amount: float) -> void:
+	if handleTween():
+		# Calculate movement relative to the player's rotation
+		var movement = global_basis * Vector3(0, 0, step_amount)
+		var new_pos = global_position + movement
 
-		markers.append(marker)
+		# Convert global movement into ShapeCast local coordinates
+		shape_cast.target_position = shape_cast.global_basis.inverse() * movement
 
-	markers.sort_custom(sort_screen_distance)
+		shape_cast.enabled = true
+		shape_cast.force_shapecast_update()
 
-	current_index = -1
-	var closest_distance = INF
+		var blocked = false
 
-	for i in range(markers.size()):
-		var screen_pos = camera.unproject_position(markers[i].global_position)
-		var distance = screen_pos.distance_squared_to(screen_center)
+		if shape_cast.is_colliding():
+			for i in range(shape_cast.get_collision_count()):
+				var collider = shape_cast.get_collider(i)
 
-		if distance < closest_distance:
-			closest_distance = distance
-			current_index = i
+				if collider is not CharacterBody3D:
+					blocked = true
+					break
 
-	if current_index != -1:
-		focusedMarker = markers[current_index]
+		shape_cast.enabled = false
 
-func cycleTarget(dir: String):
-	if markers.is_empty():
-		return
-
-	var step = -1 if dir == "left" else 1
-	var next_index = current_index + step
-
-	next_index = wrapi(next_index, 0, markers.size())
-
-	var attempts = 0
-
-	while markers[next_index] == occupyingMarker:
-		next_index = wrapi(next_index + step, 0, markers.size())
-		attempts += 1
-
-		if attempts >= markers.size():
+		if blocked:
+			print("no space")
+			tween.kill()
 			return
 
-	current_index = next_index
-	focusedMarker = markers[current_index]
-
-	var dire = (focusedMarker.global_position - global_position).normalized()
-	ang = atan2(dire.x, dire.z) + PI
-
-func sort_screen_distance(a,b):
-	return camera.unproject_position(a.global_position).x < camera.unproject_position(b.global_position).x
+		print("moving")
+		animation_player.play("walk")
+		tween.tween_property(self, "global_position", new_pos, 1)
 
 func handleTween() -> bool:
+	if tween and tween.is_running():
+		return false
+
 	if tween:
-		if tween.is_running():
-			return false
-		else:
-			tween.kill()
+		tween.kill()
+
 	tween = create_tween()
 	tween.set_trans(Tween.TRANS_QUAD)
-	tween.set_ease(Tween.EASE_IN)
+	tween.set_ease(Tween.EASE_IN_OUT)
+
 	return true
 
+func toggle_freelook() -> void:
+	freelook = !freelook
+	if freelook:
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		camera_pitch = 0
+		head.rotation = Vector3(0,0,0)
+
 func _input(event: InputEvent) -> void:
+	var step_amount : float = 1.5
 	if event.is_action_released("MoveUp"):
-		if handleTween():
-			occupyingMarker = focusedMarker
-			tween.tween_property(self, "global_position", focusedMarker.global_position, 0.5)
-			audio_stream_player.play()
-			await tween.finished
-			tween.kill()
-	if event.is_action_released("MoveLeft"):
-		if handleTween():
-			cycleTarget("left")
-			tween.tween_property(head, "rotation:y", ang, 0.5)
-			await tween.finished
-			tween.kill()
-			collectMarkers()
-	if event.is_action_released("MoveRight"):
-		if handleTween():
-			cycleTarget("right")
-			tween.tween_property(head, "rotation:y", ang, 0.5)
-			await tween.finished
-			tween.kill()
-			collectMarkers()
+		step(-step_amount)
+	if event.is_action_released("freelook_toggle"):
+		toggle_freelook()
+	elif event.is_action_released("MoveLeft"):
+		turnHead("left")
+	elif event.is_action_released("MoveRight"):
+		turnHead("right")
+	elif event.is_action_released("MoveDown"):
+		step(step_amount)
+		
+	if event is InputEventMouseMotion:
+		if Input.mouse_mode == Input.MOUSE_MODE_CONFINED_HIDDEN:
+			head.rotate_y(-event.relative.x * mouse_sensitivity)
+
+			camera_pitch -= event.relative.y * mouse_sensitivity
+			camera_pitch = clamp(
+				camera_pitch,
+				deg_to_rad(-89.0),
+				deg_to_rad(89.0)
+			)
+			head.rotation.x = camera_pitch
+
+func _physics_process(delta: float) -> void:
+	if !can_move:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
+		return
+
+	# Get movement input
+	var input_dir := Vector3.ZERO
+
+	# Normalize input
+	input_dir = input_dir.normalized()
+
+	# Convert movement direction relative to player rotation
+	var direction := global_basis * input_dir
+	direction.y = 0.0
+	direction = direction.normalized()
+
+	# Calculate target velocity
+	var target_velocity := direction * MOVE_SPEED
+
+	# Smooth movement
+	var acceleration := MOVE_ACCELERATION
+
+	if input_dir == Vector3.ZERO:
+		acceleration = MOVE_DECELERATION
+
+	velocity.x = move_toward(
+		velocity.x,
+		target_velocity.x,
+		acceleration * MOVE_SPEED * delta
+	)
+
+	velocity.z = move_toward(
+		velocity.z,
+		target_velocity.z,
+		acceleration * MOVE_SPEED * delta
+	)
+
+	# Handle collisions
+	move_and_slide()
+
+func play_step_sound():
+	audio_stream_player.stream = METAL
+	audio_stream_player.play()
