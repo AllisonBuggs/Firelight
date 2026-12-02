@@ -14,11 +14,8 @@ var right_held = false
 @onready var attackRaycast = $AttackRayCast
 @onready var audioStreamPlayer = $AudioStreamPlayer2D
 @onready var audio_stream_player_2d: AudioStreamPlayer = $AudioStreamPlayer2D
-
 @onready var collision = $actionableFinder
 @onready var navAgent = $NavigationAgent2D
-
-
 @onready var attack_cooldown_timer: Timer = $attackCooldownTimer
 @onready var rollCoolDownTimer = $rollCoolDownTimer
 
@@ -28,13 +25,11 @@ var right_held = false
 @onready var sfx_hit_player: AudioStreamPlayer = $sfx_hit_player
 
 ## PRELOAD SOUNDS
-
 const ROLL = preload("uid://ubs3xoe0jxj2")
 const PUNCH = preload("uid://cg4s4oinxf20r")
 const PUNCH_2 = preload("uid://bet5sg2rwkys")
 const PUNCH_3 = preload("uid://bpvo2230qar10")
 const SWIPE = preload("uid://bk773dg2vnfnm")
-
 
 var movementAllowed = true
 var playerState

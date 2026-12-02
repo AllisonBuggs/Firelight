@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://mdd0nuo2c2k" path="res://resources/scripts/Player/vent_player.gd" id="1_j5ibq"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_j5ibq"]
-size = Vector3(0.5, 0.5, 0.5)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_2jcdv"]
 size = Vector3(0.5, 0.5, 0.5)
 
@@ -68,9 +65,8 @@ script = ExtResource("1_j5ibq")
 
 [node name="camera" type="Camera3D" parent="head" unique_id=779583405]
 
-[node name="ShapeCast3D" type="ShapeCast3D" parent="head" unique_id=407251191]
+[node name="raycast" type="RayCast3D" parent="head" unique_id=571202058]
 enabled = false
-shape = SubResource("BoxShape3D_j5ibq")
 target_position = Vector3(0, 0, 0)
 collide_with_areas = true
 

@@ -3,7 +3,7 @@ extends CharacterBody3D
 @onready var head: Node3D = $head
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var camera: Camera3D = $head/camera
-@onready var shape_cast: ShapeCast3D = $head/ShapeCast3D
+@onready var raycast: RayCast3D = $head/raycast
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const METAL = preload("uid://uhuxi7stqhs8")
@@ -50,22 +50,17 @@ func step(step_amount: float) -> void:
 		var new_pos = global_position + movement
 
 		# Convert global movement into ShapeCast local coordinates
-		shape_cast.target_position = shape_cast.global_basis.inverse() * movement
+		raycast.target_position = raycast.global_basis.inverse() * movement
 
-		shape_cast.enabled = true
-		shape_cast.force_shapecast_update()
+		raycast.enabled = true
+		raycast.force_raycast_update()
 
 		var blocked = false
 
-		if shape_cast.is_colliding():
-			for i in range(shape_cast.get_collision_count()):
-				var collider = shape_cast.get_collider(i)
+		if raycast.is_colliding():
+			blocked = true
 
-				if collider is not CharacterBody3D:
-					blocked = true
-					break
-
-		shape_cast.enabled = false
+		raycast.enabled = false
 
 		if blocked:
 			print("no space")
@@ -100,6 +95,13 @@ func toggle_freelook() -> void:
 
 func _input(event: InputEvent) -> void:
 	var step_amount : float = 1.5
+	
+	if event.is_action_released("interact"):
+		var collider = raycast.get_collider()
+		if collider is Area3D:
+			if collider.has_method("interact"):
+					collider.interact()
+
 	if event.is_action_released("MoveUp"):
 		step(-step_amount)
 	if event.is_action_released("freelook_toggle"):

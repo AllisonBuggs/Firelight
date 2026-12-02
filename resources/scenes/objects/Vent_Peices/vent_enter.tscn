@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dicoathmt7ajs"]
+
+[ext_resource type="Script" uid="uid://cbipaxene5e32" path="res://resources/scripts/objects/vent_enter.gd" id="1_yv62f"]
+
+[node name="vent_enter" type="Area2D" unique_id=1523978052]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_yv62f")
