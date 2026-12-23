@@ -8,9 +8,6 @@ radius = 31.016125
 
 [node name="Inventory_Item" type="Area2D" unique_id=374339612]
 script = ExtResource("1_o7n21")
-itemName = "Crowbar"
-itemDescription = "A rusty crowbar, bash and pry"
-itemTexture = ExtResource("2_f8r8y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1151080416]
 shape = SubResource("CircleShape2D_27ol4")

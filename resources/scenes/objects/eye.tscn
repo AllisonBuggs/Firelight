@@ -60,15 +60,14 @@ script = ExtResource("1_d0obx")
 texture = ExtResource("2_y0v6g")
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=1370359636]
-position = Vector2(3.6727836, -3.3927364)
+position = Vector2(-4.8547764, 1.1963059)
 
 [node name="Pupil" type="Sprite2D" parent="Marker2D" unique_id=1903977017]
 texture = ExtResource("3_bgnka")
 
 [node name="Eyelid" type="AnimatedSprite2D" parent="." unique_id=929887773]
 sprite_frames = SubResource("SpriteFrames_y0v6g")
-frame = 4
-frame_progress = 1.0
+frame_progress = 0.6845683
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=986805191]
 bus = &"SFX"

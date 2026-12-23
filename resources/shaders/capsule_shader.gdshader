@@ -18,44 +18,46 @@ uniform float wave_frequency : hint_range(1.0, 30.0) = 12.0;
 uniform float wave_speed : hint_range(0.0, 5.0) = 1.0;
 
 void fragment() {
-    vec4 tex = texture(TEXTURE, UV);
+	vec4 tex = texture(TEXTURE, UV);
 
-    if (tex.a <= alpha_cutoff) {
-        discard;
-    }
+	if (tex.a <= alpha_cutoff) {
+		discard;
+	}
 
-    // Normalize fill direction
-    vec2 dir = fill_dir;
-    float len_dir = length(dir);
-    dir = (len_dir < 1e-5) ? vec2(1.0, 0.0) : normalize(dir);
+	// Normalize fill direction
+	vec2 dir = fill_dir;
+	float len_dir = length(dir);
+	dir = (len_dir < 1e-5) ? vec2(1.0, 0.0) : normalize(dir);
 
-    // Perpendicular direction
-    vec2 perp = vec2(-dir.y, dir.x);
+	// Perpendicular direction
+	vec2 perp = vec2(-dir.y, dir.x);
 
-    // Projection range
-    vec2 min_corner = vec2(dir.x > 0.0 ? 0.0 : 1.0,
-                           dir.y > 0.0 ? 0.0 : 1.0);
-    vec2 max_corner = vec2(1.0 - min_corner.x,
-                           1.0 - min_corner.y);
+	// Projection range
+	vec2 min_corner = vec2(dir.x > 0.0 ? 0.0 : 1.0,
+						   dir.y > 0.0 ? 0.0 : 1.0);
+	vec2 max_corner = vec2(1.0 - min_corner.x,
+						   1.0 - min_corner.y);
 
-    float min_proj = dot(min_corner, dir);
-    float max_proj = dot(max_corner, dir);
+	float min_proj = dot(min_corner, dir);
+	float max_proj = dot(max_corner, dir);
 
-    float p = dot(UV, dir);
-    float t = clamp((p - min_proj) / max(1e-6, max_proj - min_proj), 0.0, 1.0);
+	float p = dot(UV, dir);
+	float t = clamp((p - min_proj) / max(1e-6, max_proj - min_proj), 0.0, 1.0);
 
-    // Position along the wave
-    float wave_pos = dot(UV, perp);
+	// Position along the wave
+	float wave_pos = dot(UV, perp);
 
-    // Animated wave
-    float wave =
-        sin(wave_pos * wave_frequency * 6.28318 + TIME * wave_speed)
-        * wave_height;
+	// Animated wave
+	float wave =
+		sin(wave_pos * wave_frequency * 6.28318 + TIME * wave_speed)
+		* wave_height;
 
-    // Wavy fill boundary
-    if (t <= progress + wave) {
-        COLOR = mix(tex, overlay_color, overlay_color.a);
-    } else {
-        COLOR = tex;
-    }
+	// Wavy fill boundary
+	float fill_level = 1.0 - progress;
+
+	if (t >= fill_level + wave) {
+		COLOR = tex;
+	} else {
+		COLOR = mix(tex, overlay_color, overlay_color.a);
+	}
 }

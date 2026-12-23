@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ck5usmblr0wtq" path="res://resources/scenes/objects/players/players.tscn" id="6_4olar"]
 [ext_resource type="PackedScene" uid="uid://3q3vm527u3bw" path="res://resources/scenes/objects/camera.tscn" id="7_0fmgj"]
 [ext_resource type="PackedScene" uid="uid://c8ka4co471t78" path="res://resources/scenes/objects/actionable.tscn" id="7_5vafj"]
-[ext_resource type="Resource" uid="uid://3mjqany4xl3j" path="res://resources/dialogue/lost_town.dialogue" id="8_lx5de"]
+[ext_resource type="Resource" uid="uid://bah61co8nn7xy" path="res://resources/dialogue/lost_town.dialogue" id="8_lx5de"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lwtcs"]
 size = Vector2(0.8029289, 64)

@@ -10,3 +10,4 @@ func hurt(_damage, player_vel : Vector2):
 		get_parent().removeLimb(name)
 		queue_free()
 	get_parent().updateHealthBar()
+	GlobalSignalBus.emit_signal("add_blood",10)

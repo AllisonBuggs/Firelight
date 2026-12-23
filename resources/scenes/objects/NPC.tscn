@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://5frwt7sln26j" path="res://resources/sprites/NPCs/Cai/Casual Cai/Cai_Up1.png" id="2_m43k1"]
 [ext_resource type="Texture2D" uid="uid://ddagb5wja8anf" path="res://resources/sprites/NPCs/Cai/Masked/guiding_hands.png" id="2_oggg3"]
 [ext_resource type="Texture2D" uid="uid://isopqisqglhg" path="res://resources/sprites/NPCs/Issac/MaskedAnimations/Combat/Maskedwalkleft_punch_left.png" id="3_rcmxb"]
-[ext_resource type="AudioStream" uid="uid://b06adu6f6lim7" path="res://resources/sfx/bladeAttackSFX.wav" id="3_whwkn"]
+[ext_resource type="AudioStream" uid="uid://bcsrt81ppvopp" path="res://resources/sfx/combat/notif.mp3" id="3_whwkn"]
 [ext_resource type="Texture2D" uid="uid://dfiegp0k7or54" path="res://resources/sprites/NPCs/Cai/Masked/Masked_Cai_down.png" id="4_0jnj7"]
 [ext_resource type="Texture2D" uid="uid://dsj1wswupv0ou" path="res://resources/sprites/NPCs/Issac/MaskedAnimations/WalkingCombat/CombatMasked_StrafeDown.png" id="4_oggg3"]
 [ext_resource type="Texture2D" uid="uid://b4nqlklcoycm0" path="res://resources/sprites/NPCs/Issac/MaskedAnimations/WalkingCombat/CombatMasked_StrafeLeft.png" id="5_0jnj7"]

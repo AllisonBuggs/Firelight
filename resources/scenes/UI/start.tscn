@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://smfy6o6ksri"]
+
+[ext_resource type="Script" uid="uid://bb4wui8nufopw" path="res://resources/scripts/UI/game_start.gd" id="1_drjp8"]
+[ext_resource type="Texture2D" uid="uid://bm7eagynv3bx7" path="res://resources/sprites/icons/title.png" id="1_l21xg"]
+
+[node name="game_start" type="Control" unique_id=122756876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_drjp8")
+
+[node name="Title" type="TextureRect" parent="." unique_id=600674558]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -476.5
+offset_right = 476.5
+offset_bottom = 149.0
+grow_horizontal = 2
+scale = Vector2(0.48657715, 0.48657718)
+pivot_offset = Vector2(474.76654, 150.2585)
+texture = ExtResource("1_l21xg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2129567251]
+layout_mode = 0
+offset_left = 278.0
+offset_top = 175.0
+offset_right = 861.0
+offset_bottom = 591.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=862961286]
+layout_mode = 2
+
+[node name="Difficulty" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=1080745415]
+layout_mode = 2
+text = "Difficulty:
+"
+horizontal_alignment = 1
+
+[node name="DifficultySelection" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1118108832]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.09411765, 0, 1)
+text = "Normal
+"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=2056324216]
+layout_mode = 2
+
+[node name="Extras" type="Label" parent="VBoxContainer/VBoxContainer2" unique_id=320622658]
+layout_mode = 2
+text = "Extras:"
+horizontal_alignment = 1
+
+[node name="ExtrasSelection" type="Button" parent="VBoxContainer/VBoxContainer2" unique_id=943263173]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.09411765, 0, 1)
+text = "none"
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=347817297]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "START NEW"
+
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/DifficultySelection" to="." method="_on_difficulty_selection_pressed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer2/ExtrasSelection" to="." method="extras_pressed"]
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="start_game"]

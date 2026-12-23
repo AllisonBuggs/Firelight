@@ -30,16 +30,12 @@ func _on_return_button_pressed() -> void:
 	GlobalSignalBus.emit_signal("iventoryReturnButtonPressed")
 
 func recived_inventoryOpened():
-	print("invetoru")
 	ReturnButton.grab_focus()
 	updateInventory()
 
 func recived_container_data(contains):
 	if SaveLoad.SaveFileData.inventoryContents.size() < 5:
 		SaveLoad.SaveFileData.inventoryContents.insert(0, contains)
-		print("ITEM ADDED ", SaveLoad.SaveFileData.inventoryContents)
-	else:
-		print("Not enough room")
 
 func _on_inv_slot_0_mouse_entered() -> void:
 	updateTooltip(0)

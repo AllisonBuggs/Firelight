@@ -250,7 +250,6 @@ _data = {
 
 [node name="natalie" type="CharacterBody2D" unique_id=1218638180]
 script = ExtResource("1_q6xq1")
-knockback_power = Vector2(0, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=324183468]
 sprite_frames = SubResource("SpriteFrames_g2384")

@@ -26,6 +26,8 @@ signal container_data(contains)
 signal transition_data(mapToLoad: String, entranceUsed: String)
 signal interactableData(dialogText: String, facePath: String, nameBox: String)
 
+signal add_blood(amount : int)
+
 signal settingsButtonPressed()
 signal saveButtonPressed()
 signal returnButtonPressed()
@@ -43,11 +45,16 @@ signal onTriggerPlayerSpawn()
 
 signal updateJounral(journalName: String)
 signal journalOpened()
+
+signal closeAllMenus()
+signal TriggerPopUp(text, timeOut)
+
+# UI SIGNALS
 signal changeMouseToCrossHair()
 signal changeMouseToSelect()
 signal changeCameraSettings()
-signal closeAllMenus()
-signal TriggerPopUp(text, timeOut)
+signal forceMouseVisibiltyShow()
+signal forceMouseVisibiltyHide()
 
 # GLOBAL MUSIC MANAGER
 signal changeMusic(songPath)
@@ -121,6 +128,9 @@ const FACTORY_WORK_AREA_1 = preload("uid://0q7vteyoueaa")
 const FACTORY_WORK_AREA_2 = preload("uid://c5w3u46rrv2jx")
 
 var spawnDoorTag
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 
 func ChangeMap(mapName, doorName):
 	var mapToLoad

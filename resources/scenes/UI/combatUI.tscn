@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://bmsj46euoub6p" path="res://resources/sprites/UI/heart_display.png" id="2_ramm0"]
 [ext_resource type="Shader" uid="uid://dnhd48724jq1r" path="res://resources/shaders/capsule_shader.gdshader" id="3_ramm0"]
 [ext_resource type="Shader" uid="uid://7e62emjqq3x3" path="res://resources/shaders/wavy.gdshader" id="3_ul78g"]
-[ext_resource type="Texture2D" uid="uid://dkk7j1sqd6mxq" path="res://resources/sprites/UI/heart_capsule.png" id="4_ul78g"]
 [ext_resource type="AudioStream" uid="uid://wga2tiu7xwgx" path="res://resources/sfx/combat/Tagirijus/heart_beat_2.wav" id="6_2kcnm"]
 [ext_resource type="Texture2D" uid="uid://buyggnoui1jp6" path="res://resources/sprites/UI/combat_ui/boss_bar_bg.png" id="7_6x58v"]
 [ext_resource type="Texture2D" uid="uid://dggn4i00xuooo" path="res://resources/sprites/UI/combat_ui/aboss_barr_progress.png" id="8_5jpuj"]
+[ext_resource type="AudioStream" uid="uid://bcsrt81ppvopp" path="res://resources/sfx/combat/notif.mp3" id="8_a1lpd"]
 [ext_resource type="Texture2D" uid="uid://ug72hmgr800l" path="res://resources/sprites/UI/combat_ui/aboss_bar_progress.png" id="9_a1lpd"]
 [ext_resource type="Script" uid="uid://cjgbxtuotfgaq" path="res://resources/scripts/UI/boss_bar.gd" id="10_qipom"]
 [ext_resource type="Material" uid="uid://cqq42b74cdp15" path="res://resources/shaders/text_wave_material.tres" id="11_lgg8o"]
@@ -421,16 +421,6 @@ states/UiEnter/position = Vector2(461, 42)
 transitions = ["UIExit", "UiEnter", SubResource("AnimationNodeStateMachineTransition_ul78g"), "UiEnter", "UIExit", SubResource("AnimationNodeStateMachineTransition_2kcnm"), "Start", "UIExit", SubResource("AnimationNodeStateMachineTransition_ji0aw")]
 graph_offset = Vector2(-178, -48)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_o405x"]
-shader = ExtResource("3_ramm0")
-shader_parameter/progress = 0.182000008645
-shader_parameter/overlay_color = Color(0, 0, 0, 0.9019608)
-shader_parameter/fill_dir = Vector2(0, 1)
-shader_parameter/alpha_cutoff = 0.01
-shader_parameter/wave_height = 0.02400000114
-shader_parameter/wave_frequency = 1.0
-shader_parameter/wave_speed = 5.0
-
 [node name="CombatUi" type="Control" unique_id=341429763]
 layout_mode = 3
 anchors_preset = 15
@@ -506,6 +496,7 @@ root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeBlendSpace1D_1c162")
 anim_player = NodePath("../color_text_player")
 parameters/blend_position = 0.051349044
+parameters/observer = null
 
 [node name="color_text_player" type="AnimationPlayer" parent="HealthDisplaySprite" unique_id=31580317]
 root_node = NodePath("../..")
@@ -523,7 +514,6 @@ parameters/conditions/inCombat = false
 parameters/conditions/notInCombat = true
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1280001220]
-custom_minimum_size = Vector2(0, 117)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -531,7 +521,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 12.0
 offset_top = 18.0
-offset_bottom = 135.0
+offset_right = 12.0
+offset_bottom = 103.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 15
@@ -540,26 +531,12 @@ theme_override_constants/margin_bottom = 15
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 
-[node name="TextureRect5" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=350744260]
-material = SubResource("ShaderMaterial_o405x")
-layout_mode = 2
-texture = ExtResource("4_ul78g")
-expand_mode = 3
-
-[node name="TextureRect6" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=132609775]
-material = SubResource("ShaderMaterial_o405x")
-layout_mode = 2
-texture = ExtResource("4_ul78g")
-expand_mode = 3
-
-[node name="TextureRect7" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=240698891]
-material = SubResource("ShaderMaterial_o405x")
-layout_mode = 2
-texture = ExtResource("4_ul78g")
-expand_mode = 3
-
 [node name="heart_beat_player" type="AudioStreamPlayer" parent="." unique_id=1095665707]
 stream = ExtResource("6_2kcnm")
+bus = &"SFX"
+
+[node name="health_pickup" type="AudioStreamPlayer" parent="." unique_id=68536943]
+stream = ExtResource("8_a1lpd")
 bus = &"SFX"
 
 [node name="boss_bar" type="TextureProgressBar" parent="." unique_id=1998877409]

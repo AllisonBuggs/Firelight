@@ -51,16 +51,13 @@ func step(step_amount: float) -> void:
 
 		# Convert global movement into ShapeCast local coordinates
 		raycast.target_position = raycast.global_basis.inverse() * movement
-
-		raycast.enabled = true
+		
 		raycast.force_raycast_update()
 
 		var blocked = false
 
 		if raycast.is_colliding():
 			blocked = true
-
-		raycast.enabled = false
 
 		if blocked:
 			print("no space")
@@ -88,8 +85,10 @@ func toggle_freelook() -> void:
 	freelook = !freelook
 	if freelook:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+		GlobalSignalBus.emit_signal("forceMouseVisibiltyShow")
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		GlobalSignalBus.emit_signal("forceMouseVisibiltyHide")
 		camera_pitch = 0
 		head.rotation = Vector3(0,0,0)
 
@@ -166,6 +165,19 @@ func _physics_process(delta: float) -> void:
 
 	# Handle collisions
 	move_and_slide()
+
+@warning_ignore("unused_parameter")
+func _process(delta: float) -> void:
+	if !freelook:
+		if raycast.is_colliding():
+			var collider = raycast.get_collider()
+			if collider is Area3D:
+				if collider.has_method("interact"):
+					GlobalSignalBus.emit_signal("forceMouseVisibiltyShow")
+			else:
+				GlobalSignalBus.emit_signal("forceMouseVisibiltyHide")
+		else:
+				GlobalSignalBus.emit_signal("forceMouseVisibiltyHide")
 
 func play_step_sound():
 	audio_stream_player.stream = METAL

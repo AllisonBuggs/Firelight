@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ck5usmblr0wtq" path="res://resources/scenes/objects/players/players.tscn" id="6_3iyaw"]
 [ext_resource type="PackedScene" uid="uid://c8ka4co471t78" path="res://resources/scenes/objects/actionable.tscn" id="7_nee66"]
 [ext_resource type="PackedScene" uid="uid://3q3vm527u3bw" path="res://resources/scenes/objects/camera.tscn" id="7_wnkn7"]
-[ext_resource type="Resource" uid="uid://j1a0lvrib7ib" path="res://resources/dialogue/workarea1.dialogue" id="8_603ob"]
+[ext_resource type="Resource" uid="uid://ckndbucqulck1" path="res://resources/dialogue/workarea1.dialogue" id="8_603ob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a0srp"]
 size = Vector2(6.423458, 20.5)

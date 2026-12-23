@@ -52,7 +52,7 @@ func CameraTransition():
 @warning_ignore("unused_parameter")
 func changeCameraSettings(LeftLimit,TopLimit, RightLimit,BottomLimit):
 	limit_left = LeftLimit
-	limit_top = LeftLimit
+	limit_top = TopLimit
 	limit_right = RightLimit
 	limit_bottom = BottomLimit
 

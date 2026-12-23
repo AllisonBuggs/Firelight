@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ck5usmblr0wtq" path="res://resources/scenes/objects/players/players.tscn" id="6_1g0qf"]
 [ext_resource type="PackedScene" uid="uid://c8ka4co471t78" path="res://resources/scenes/objects/actionable.tscn" id="7_78d7u"]
 [ext_resource type="PackedScene" uid="uid://3q3vm527u3bw" path="res://resources/scenes/objects/camera.tscn" id="8_rk8go"]
-[ext_resource type="Resource" uid="uid://b8axy7ii758f7" path="res://resources/dialogue/CaiApartmentEntrance.dialogue" id="8_yyvgn"]
+[ext_resource type="Resource" uid="uid://cgtl1384tq46k" path="res://resources/dialogue/CaiApartmentEntrance.dialogue" id="8_yyvgn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kg606"]
 size = Vector2(9.584998, 15.5)

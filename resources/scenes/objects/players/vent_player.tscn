@@ -66,7 +66,6 @@ script = ExtResource("1_j5ibq")
 [node name="camera" type="Camera3D" parent="head" unique_id=779583405]
 
 [node name="raycast" type="RayCast3D" parent="head" unique_id=571202058]
-enabled = false
 target_position = Vector3(0, 0, 0)
 collide_with_areas = true
 

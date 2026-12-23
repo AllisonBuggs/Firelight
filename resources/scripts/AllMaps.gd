@@ -177,7 +177,6 @@ func destroy_npc(npc_name : String):
 	npc.queue_free()
 	NPCs.erase(npc_name)
 
-
 func awaitPathingFinish(npc : Node2D):
 	var agent : NavigationAgent2D = npc.agent
 	await agent.navigation_finished

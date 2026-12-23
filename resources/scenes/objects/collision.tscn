@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://dbq857wacprnk"]
+[gd_scene format=3 uid="uid://dbq857wacprnk"]
 
 [ext_resource type="Script" uid="uid://dg30vqom3k700" path="res://resources/scripts/collision.gd" id="1_t441w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t441w"]
 
-[node name="Collision_6" type="StaticBody2D"]
+[node name="Collision_6" type="StaticBody2D" unique_id=1652493564]
 physics_interpolation_mode = 1
 script = ExtResource("1_t441w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1947841096]
 shape = SubResource("RectangleShape2D_t441w")

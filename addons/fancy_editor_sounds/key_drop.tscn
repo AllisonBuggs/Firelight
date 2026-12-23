@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://h3gb2mmcirdd"]
+[gd_scene format=3 uid="uid://h3gb2mmcirdd"]
 
 [ext_resource type="Script" uid="uid://6jmu45lgcmsj" path="res://addons/fancy_editor_sounds/key_drop.gd" id="1_vi71f"]
 
@@ -76,10 +76,10 @@ _data = {
 &"default": SubResource("Animation_4fc10")
 }
 
-[node name="KeyDrop" type="Node2D"]
+[node name="KeyDrop" type="Node2D" unique_id=678487046]
 script = ExtResource("1_vi71f")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=900971200]
 layout_mode = 3
 anchors_preset = 0
 offset_left = -8.0
@@ -87,7 +87,7 @@ offset_top = -11.5
 offset_right = 32.0
 offset_bottom = 28.5
 
-[node name="Label" type="Label" parent="Control"]
+[node name="Label" type="Label" parent="Control" unique_id=808175602]
 layout_mode = 0
 offset_left = 1.0
 offset_right = 17.0
@@ -98,12 +98,10 @@ theme_override_fonts/font = SubResource("FontVariation_vi71f")
 theme_override_font_sizes/font_size = 14
 text = "TEST"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_vk4t1")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=514173303]
+libraries/ = SubResource("AnimationLibrary_vk4t1")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1494725673]
 wait_time = 0.5
 autostart = true
 

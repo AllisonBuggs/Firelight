@@ -3,11 +3,19 @@ extends Sprite2D
 func _ready() -> void:
 	DialogueManager.connect("dialogue_started", dialogueStarted)
 	DialogueManager.connect("dialogue_ended", dialogueEnded)
+	GlobalSignalBus.connect("forceMouseVisibiltyShow", forceMouseVisibiltyShow)
+	GlobalSignalBus.connect("forceMouseVisibiltyHide", forceMouseVisibiltyHide)
 	
 	GlobalSignalBus.connect("inventoryOpened", recived_inventoryOpened)
 	GlobalSignalBus.connect("iventoryReturnButtonPressed", inventoryReturnButtonPressed)
 	GlobalSignalBus.connect("changeMouseToSelect", changeMouseToSelect)
 	GlobalSignalBus.connect("changeMouseToCrossHair", changeMouseToCrossHair)
+
+func forceMouseVisibiltyHide():
+	hide()
+
+func forceMouseVisibiltyShow():
+	show()
 
 func changeMouseToSelect():
 	texture = load("res://resources/sprites/UI/CrosshairSelect.png")

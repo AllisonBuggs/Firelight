@@ -16,6 +16,9 @@ class_name SaveDataResource
 @export var Stamina = 100
 @export var armor = "None"
 @export var equipped = "None"
+@export var container_amounts : int = 1
+
+@export var capsule_amount : int = 2
 
 @export var inventoryContents = ["FleshBurningMixture", "GaurdKey1", "GaurdKey2"]
 @export var current_map = ""

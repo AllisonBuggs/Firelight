@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b7qulpru2omp1"]
+
+[ext_resource type="Script" uid="uid://bch4o4tsqlhlk" path="res://resources/scripts/UI/main_menu_main.gd" id="1_txsdk"]
+[ext_resource type="Texture2D" uid="uid://bm7eagynv3bx7" path="res://resources/sprites/icons/title.png" id="2_4dyju"]
+[ext_resource type="Theme" uid="uid://5r6h3kjw82us" path="res://resources/styles/mainmenuthemebutoons.tres" id="3_4fe8y"]
+[ext_resource type="Texture2D" uid="uid://c3640no6fc1f0" path="res://resources/sprites/icons/playButton.png" id="4_o23bu"]
+[ext_resource type="Texture2D" uid="uid://b0orc3lt1eqw3" path="res://resources/sprites/icons/saveButton.png" id="5_jwi52"]
+[ext_resource type="Texture2D" uid="uid://bjxss8gokqcmh" path="res://resources/sprites/icons/settingsButton.png" id="6_m71tk"]
+[ext_resource type="Texture2D" uid="uid://8jldntib8sj4" path="res://resources/sprites/icons/exitButton.png" id="7_alyca"]
+
+[node name="mainmenumain" type="Control" unique_id=848284676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_txsdk")
+
+[node name="Title" type="TextureRect" parent="." unique_id=864587281]
+layout_mode = 0
+offset_left = 20.000002
+offset_top = 82.00001
+offset_right = 973.0
+offset_bottom = 231.0
+scale = Vector2(0.48657715, 0.48657718)
+texture = ExtResource("2_4dyju")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1716458448]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 647.0
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer2" unique_id=1358967805]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="newGameButton" type="Button" parent="MarginContainer2/VBoxContainer2" unique_id=1683887258]
+layout_mode = 2
+theme = ExtResource("3_4fe8y")
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 20
+text = "New Game"
+icon = ExtResource("4_o23bu")
+flat = true
+alignment = 0
+
+[node name="SavesButton" type="Button" parent="MarginContainer2/VBoxContainer2" unique_id=493196414]
+layout_mode = 2
+theme = ExtResource("3_4fe8y")
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 20
+text = "Saves"
+icon = ExtResource("5_jwi52")
+flat = true
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="MarginContainer2/VBoxContainer2" unique_id=272274958]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SavesButton")
+focus_neighbor_bottom = NodePath("../ExitButton")
+theme = ExtResource("3_4fe8y")
+theme_override_constants/icon_max_width = 30
+text = "Settings"
+icon = ExtResource("6_m71tk")
+flat = true
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="MarginContainer2/VBoxContainer2" unique_id=2101109041]
+layout_mode = 2
+theme = ExtResource("3_4fe8y")
+theme_override_constants/icon_max_width = 30
+theme_override_font_sizes/font_size = 20
+text = "Exit"
+icon = ExtResource("7_alyca")
+flat = true
+alignment = 0
+
+[connection signal="pressed" from="MarginContainer2/VBoxContainer2/newGameButton" to="." method="start"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer2/SavesButton" to="." method="saves"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer2/SettingsButton" to="." method="settings"]
+[connection signal="pressed" from="MarginContainer2/VBoxContainer2/ExitButton" to="." method="quit"]

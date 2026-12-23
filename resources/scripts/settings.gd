@@ -1,5 +1,7 @@
 extends Panel
 
+@export var manager : Control
+
 @onready var bar = $Tabs/TabBar
 @onready var VideoItems = $VideoItems
 @onready var GameplayItems = $GameplayItems
@@ -9,9 +11,6 @@ extends Panel
 @onready var returnButton = $ReturnButton
 
 func _ready() -> void:
-	GlobalSignalBus.connect("settingsOpened", recived_settingsOpened)
-
-func recived_settingsOpened():
 	returnButton.grab_focus()
 
 func _on_tab_bar_tab_changed(tab: int) -> void:
@@ -48,8 +47,8 @@ func _on_tab_bar_tab_changed(tab: int) -> void:
 			ControlItems.hide()
 
 func _on_return_button_pressed() -> void:
-	GlobalSignalBus.emit_signal("returnButtonPressed")
-
+	manager.next_screen = "main"
+	manager.change_screen()
 
 func vsync_toggle_toggled(toggled_on: bool) -> void:
 	if toggled_on == true:
@@ -63,7 +62,6 @@ func Fullscreen_Toggled(toggled_on: bool) -> void:
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
-
 func LockFrameRateOptionSelected(index: int) -> void:
 	match index:
 		0:Engine.max_fps = 60
@@ -72,18 +70,14 @@ func LockFrameRateOptionSelected(index: int) -> void:
 func _on_master_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(value))
 
-
 func _on_music_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(value))
-
 
 func _on_sfx_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value))
 
-
 func _on_dialog_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Dialog"), linear_to_db(value))
-
 
 func _on_ambient_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambient"), linear_to_db(value))

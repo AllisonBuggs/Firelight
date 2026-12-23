@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqmfr6jqyvhdo"]
 
-[node name="DollarCounter" type="Label"]
+[node name="DollarCounter" type="Label" unique_id=1052068299]
 offset_right = 66.0
 offset_bottom = 22.333334
 size_flags_horizontal = 0

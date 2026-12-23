@@ -1,7 +1,8 @@
 extends Control
 
-var currentUi = "none"
-var toggle = false
+var currentUi : String = "none"
+var toggle : bool = false
+var allow_open : bool = true
 
 @onready var combatUI: Control = $CanvasLayer/CombatUi
 @onready var saveloadMenu: Control = $CanvasLayer/saveAndLoadMenu
@@ -19,64 +20,65 @@ func _ready() -> void:
 	GlobalSignalBus.connect("iventoryReturnButtonPressed", recived_iventoryReturnButtonPressed)
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_released("open_menu"):
-		if currentUi != "inventory":
+	if allow_open:
+		if event.is_action_released("open_menu"):
+			if currentUi != "inventory":
+				toggle =! toggle
+				if toggle == true:
+					match currentUi:
+						"none":
+							pauseMenu.show()
+							get_tree().paused = true
+							currentUi = "main"
+							GlobalSignalBus.emit_signal("pauseOpened")
+							Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+						"settings":
+							pauseMenu.show()
+							settings.hide()
+							currentUi = "main"
+						"saveloadMenu":
+							pauseMenu.show()
+							saveloadMenu.hide()
+							currentUi = "main"
+						
+				if toggle == false:
+					match currentUi:
+						"main": 
+							pauseMenu.hide()
+							get_tree().paused = false
+							currentUi = "none"
+							Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+		if event.is_action_released("inventory_key"):
 			toggle =! toggle
-			if toggle == true:
-				match currentUi:
-					"none":
-						pauseMenu.show()
-						get_tree().paused = true
-						currentUi = "main"
-						GlobalSignalBus.emit_signal("pauseOpened")
-						Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-					"settings":
-						pauseMenu.show()
-						settings.hide()
-						currentUi = "main"
-					"saveloadMenu":
-						pauseMenu.show()
-						saveloadMenu.hide()
-						currentUi = "main"
-					
-			if toggle == false:
-				match currentUi:
-					"main": 
-						pauseMenu.hide()
-						get_tree().paused = false
-						currentUi = "none"
-						Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	if event.is_action_released("inventory_key"):
-		toggle =! toggle
-		if currentUi == "none":
-			if toggle == true:
-				inventory.show()
-				GlobalSignalBus.emit_signal("inventoryOpened")
-				get_tree().paused = true
-				currentUi = "inventory"
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		if currentUi == "inventory":
-			if toggle == false:
-				GlobalSignalBus.emit_signal("iventoryReturnButtonPressed")
-				inventory.hide()
-				get_tree().paused = false
-				currentUi = "none"
-				Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	if event.is_action_released("openJournalKey"):
-		toggle =! toggle
-		if currentUi == "none":
-			if toggle == true:
-				journal.show()
-				GlobalSignalBus.emit_signal("journalOpened")
-				get_tree().paused = true
-				currentUi = "journal"
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		if currentUi == "journal":
-			if toggle == false:
-				journal.hide()
-				get_tree().paused = false
-				currentUi = "none"
-				Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+			if currentUi == "none":
+				if toggle == true:
+					inventory.show()
+					GlobalSignalBus.emit_signal("inventoryOpened")
+					get_tree().paused = true
+					currentUi = "inventory"
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			if currentUi == "inventory":
+				if toggle == false:
+					GlobalSignalBus.emit_signal("iventoryReturnButtonPressed")
+					inventory.hide()
+					get_tree().paused = false
+					currentUi = "none"
+					Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+		if event.is_action_released("openJournalKey"):
+			toggle =! toggle
+			if currentUi == "none":
+				if toggle == true:
+					journal.show()
+					GlobalSignalBus.emit_signal("journalOpened")
+					get_tree().paused = true
+					currentUi = "journal"
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			if currentUi == "journal":
+				if toggle == false:
+					journal.hide()
+					get_tree().paused = false
+					currentUi = "none"
+					Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 
 func closeAllMenus():
 	journal.hide()

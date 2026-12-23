@@ -17,15 +17,12 @@ extends Control
 @onready var save3_completion_label: Label = $MarginContainer/VBoxContainer/save3/HBoxContainer/CompletionLabel
 @onready var save3_time_label: Label = $MarginContainer/VBoxContainer/save3/HBoxContainer/MarginContainer3/TimeLabel
 
-@warning_ignore("unused_signal")
-signal returnButtonPressed
-
-var mode = "save"
+@export var manager : Control
+var mode : String = "save"
 
 func _ready() -> void:
-	GlobalSignalBus.connect("saveloadMenuOpened", recived_saveloadMenuOpened)
+	returnButton.grab_focus()
 	updateSaveInfo()
-	print(get_tree().current_scene.name)
 	if get_tree().current_scene.name == "Main Menu":
 		$HBoxContainer/SaveButton.hide()
 		mode = "load"
@@ -38,15 +35,13 @@ func buttonPressed(slot):
 			SaveLoad.SaveFileData.current_map = get_tree().current_scene.name
 			SaveLoad.SaveFileData.player_position = Player.instance.global_position
 			SaveLoad._save(slot)
-			print("save")
 		"load":
 			SaveLoad._load(slot)
 			GlobalSignalBus.call_deferred("ChangeMap", SaveLoad.SaveFileData.current_map, null)
 			GlobalSignalBus.emit_signal("closeAllMenus")
-			print("loading")
+			Userinterface.allow_open = true
 		"delete":
 			SaveLoad._delete(slot)
-			print("delete")
 	updateSaveInfo()
 
 func updateSaveInfo():
@@ -67,7 +62,8 @@ func updateSaveInfo():
 		save3_name_label.text = "Empty"
 
 func _on_return_button_pressed() -> void:
-	GlobalSignalBus.emit_signal("returnButtonPressed")
+	manager.next_screen = "main"
+	manager.change_screen()
 
 func _on_save_pressed() -> void:
 	buttonPressed(1)
@@ -77,9 +73,6 @@ func _on_save_2_pressed() -> void:
 
 func _on_save_3_pressed() -> void:
 	buttonPressed(3)
-
-func recived_saveloadMenuOpened():
-	returnButton.grab_focus()
 
 func _on_return_button_mouse_entered() -> void:
 	returnButton.grab_focus()
@@ -114,10 +107,8 @@ func _on_save_button_pressed() -> void:
 func _on_delete_button_mouse_entered() -> void:
 	delete_button.grab_focus()
 
-
 func _on_delete_button_mouse_exited() -> void:
 	delete_button.release_focus()
-
 
 func _on_delete_button_pressed() -> void:
 	mode = "delete"
